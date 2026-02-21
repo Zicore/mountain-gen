@@ -124,12 +124,16 @@ export default function App() {
         controls.dampingFactor = 0.05;
         controls.maxPolarAngle = Math.PI / 2 + 0.1;
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        const ambientLight = new THREE.AmbientLight(0xffecd2, 0.5);
         scene.add(ambientLight);
 
-        const dirLight = new THREE.DirectionalLight(0xfff5b6, 1.0);
-        dirLight.position.set(40, 50, -40);
+        const dirLight = new THREE.DirectionalLight(0xfff0c8, 1.1);
+        dirLight.position.set(80, 100, -80);
         scene.add(dirLight);
+
+        const fillLight = new THREE.DirectionalLight(0xb4d7ff, 0.3);
+        fillLight.position.set(-40, 20, 60);
+        scene.add(fillLight);
 
         let animationId;
         const animate = () => {
@@ -163,27 +167,36 @@ export default function App() {
 
         const scene = sceneRef.current;
         if (globalParams.skybox) {
-            scene.background = new THREE.Color(0x87CEEB);
-            // Fog pushed back (Start at 100, End at 350)
-            scene.fog = new THREE.Fog(0x87CEEB, 100, 350);
+            scene.background = new THREE.Color(0x9ad8f5);
+            scene.fog = new THREE.Fog(0x9ad8f5, 120, 400);
 
             if (!scene.getObjectByName('SunMesh')) {
-                const sunGeom = new THREE.SphereGeometry(4, 32, 32);
-                const sunMat = new THREE.MeshBasicMaterial({ color: 0xfff5b6 });
+                const sunGeom = new THREE.SphereGeometry(6, 32, 32);
+                const sunMat = new THREE.MeshBasicMaterial({ color: 0xfff4d6 });
                 const sun = new THREE.Mesh(sunGeom, sunMat);
                 sun.name = 'SunMesh';
-                sun.position.set(40, 50, -40);
+                sun.position.set(80, 100, -80);
                 scene.add(sun);
+
+                // Sun glow
+                const glowGeom = new THREE.SphereGeometry(12, 32, 32);
+                const glowMat = new THREE.MeshBasicMaterial({ color: 0xfff4d6, transparent: true, opacity: 0.15 });
+                const glow = new THREE.Mesh(glowGeom, glowMat);
+                glow.name = 'SunGlow';
+                glow.position.set(80, 100, -80);
+                scene.add(glow);
             }
         } else {
             scene.background = new THREE.Color(0x0f172a);
             scene.fog = null;
-            const sun = scene.getObjectByName('SunMesh');
-            if (sun) {
-                sun.geometry.dispose();
-                sun.material.dispose();
-                scene.remove(sun);
-            }
+            ['SunMesh', 'SunGlow'].forEach(name => {
+                const obj = scene.getObjectByName(name);
+                if (obj) {
+                    obj.geometry.dispose();
+                    obj.material.dispose();
+                    scene.remove(obj);
+                }
+            });
         }
     }, [globalParams.skybox]);
 
@@ -950,7 +963,7 @@ export default function App() {
                 <div className="max-w-screen-xl mx-auto px-4 py-2 flex items-center justify-between text-xs text-gray-500">
                     <span>Mountain Gen v1.0</span>
                     <div className="flex items-center gap-3">
-                        <a href="https://github.com/Zicore/mountain" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">GitHub</a>
+                        <a href="https://github.com/Zicore/mountain-gen" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">GitHub</a>
                         <span className="text-white/10">|</span>
                         <a href="https://github.com/Zicore" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">@Zicore</a>
                         <span className="text-white/10">|</span>

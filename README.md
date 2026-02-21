@@ -6,6 +6,8 @@ A browser-based 3D procedural terrain generator built with React and Three.js. C
 
 ![Mountain Gen](https://img.shields.io/badge/React-19-blue) ![Three.js](https://img.shields.io/badge/Three.js-r183-green)
 
+![Alpine Example](public/alpine_example.jpg)
+
 ## Features
 
 - **3 Terrain Presets** — Alpine, Rolling Hills, Mesa
@@ -40,7 +42,7 @@ npm run build
 
 ## Related
 
-- [Botanic Gen](https://zicore.github.io/botanic-gen/) — Procedural tree generator
+- [Botanic Gen](https://zicore.github.io/botanic-gen/) — Procedural foliage generator
 
 ## License
 
